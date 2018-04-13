@@ -18,9 +18,9 @@ If you are behind http proxy, adjust maven configuration (linux: ${user.home}/.m
       <protocol>http</protocol>
       <username></username>
       <password></password>
-      <host>webproxy.deutsche-boerse.de</host>
+      <host>webproxy.mycompany.com</host>
       <port>8080</port>
-      <nonProxyHosts>*.deutsche-boerse.de|*.xeop.de</nonProxyHosts>
+      <nonProxyHosts>*.mycompany.com|*.myothercompany.com</nonProxyHosts>
     </proxy>
   </proxies>
   ...
