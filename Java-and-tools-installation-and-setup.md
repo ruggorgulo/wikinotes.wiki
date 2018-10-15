@@ -14,13 +14,15 @@ My specific situation:
 * http_proxy correctly set
 
 ## Eclipse
-Download and install latest Eclipse (release 2018-09 in time of writing this). See script eclipse-linux-install.sh in this repo.
+Download and install latest Eclipse (release 2018-09 in time of writing this). See script [eclipse-linux-install.sh](/ruggorgulo/wikinotes/blob/master/eclipse-linux-install.sh) in this repo.
 
 
 # Windows
+
 My specific situation:
 * Windows 7 Pro 64 bit without administrative righs
 * Portable application can be executed
+* Drive D: used for local data to limit (roaming) profile size
 
 ## Java
 
@@ -32,3 +34,26 @@ My specific situation:
    3. Add new user variable:
       * Variable name: `JAVA_HOME`
       * Variable value: `C:\Programs\JDK8-Portable`
+
+## Eclipse
+
+1. Download Eclipse from https://www.eclipse.org/downloads/packages/ , particularly _Eclipse IDE for Java Developers Windows 64-bit_
+1. Extract into C:\Programs\eclipse_<i>version</i>
+1. Create directories
+   * D:\eclipse-config
+   * D:\eclipse-workspace
+1. Edit eclipse.ini. Add just before -vmargs:
+   ```
+   -config
+   d:/eclipse-config
+   -data
+   d:/eclipse-config
+   -vm
+   c:/Programs/JDK8-Portable/jre/bin/javaw.exe
+   ```
+   modify existing value
+   ```
+   -Dosgi.instance.area.default=D:/eclipse-workspace
+   ```
+1. Drag eclipse.exe to start menu to create an item for it.
+1. Run Eclipse and from menu choose Window → Preferences. Set:
