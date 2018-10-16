@@ -57,3 +57,41 @@ My specific situation:
    ```
 1. Drag eclipse.exe to start menu to create an item for it.
 1. Run Eclipse and from menu choose Window → Preferences. Set:
+   * Code Recommenders → Completions
+     - [X] Subtypes - Completion Processor
+   * Gradle
+     - Gradle User Home: D:\gradle-data
+   * Java → Code Coverage
+     - [X] Remove coverage sessions for removed launches
+   * Java → Code templates -> Configure generated ...  →  Code  → Catch block body
+     ```
+     // ${todo} Auto-generated catch block
+     throw new RuntimeException(${exception_var}..getMessage());
+     ```
+   * Java → Editor
+     - [X] Light bulb for quick assists
+   * Java → Editor → Content Assist
+     - [ ] Insert single proposals automatically
+     - Auto activation triggers for Java: `.abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ`
+   * Java → Editor → Templates
+     - edit **try_catch**:
+       ```
+       try {
+	   ${line_selection}${cursor}
+       } catch (${Exception} ${exception_variable_name}) {
+ 	   // ${todo}: handle exception
+           throw new RuntimeException(${exception_var}..getMessage());
+       }
+       ```
+     - new **sopl**:
+       ```
+       System.out.println(${word_selection}${});${cursor}
+       ```
+   * Maven → User settings
+     - User settings: `D:\maven-data\settings.xml`
+   * Oomph  →  Bundle pools
+     - delete preconfigured pool
+     - create new pool: `D:\p2-data`
+     - delete directory `C:\Users\<you>\.p2`
+   * Team  → Git
+     - Default repositoy folder: `N:\git`
