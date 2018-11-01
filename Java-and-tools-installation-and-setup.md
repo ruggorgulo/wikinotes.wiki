@@ -64,7 +64,7 @@ My specific situation:
      - Gradle User Home: D:\gradle-data
    * Java → Code Coverage
      - [X] Remove coverage sessions for removed launches
-   * Java → Code templates -> Configure generated ...  →  Code  → Catch block body
+   * Java → Code style → Code templates → Configure generated ...  →  Code  → Catch block body
      ```
      throw new RuntimeException(${exception_var}.getMessage());
      ```
