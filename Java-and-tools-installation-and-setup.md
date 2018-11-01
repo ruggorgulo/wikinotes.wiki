@@ -2,7 +2,8 @@
 ≡ [Linux](#linux)<br>
 &nbsp; ⤷ [Eclipse](#eclipse)<br>
 ≡ [Windows](#linux)<br>
-&nbsp;  ⤷ [Java](#java)<br>
+&nbsp; ⤷ [Java](#java)<br>
+&nbsp; ⤷ [Eclipse](#eclipse-1)<br>
 
 
 # Linux
@@ -42,7 +43,7 @@ My specific situation:
 1. Create directories
    * D:\eclipse-config
    * D:\eclipse-workspace
-1. Edit eclipse.ini. Add just before -vmargs:
+1. Edit C:\Programs\eclipse_<i>version</i>\eclipse.ini. Add just before -vmargs:
    ```
    -config
    d:/eclipse-config
@@ -65,8 +66,7 @@ My specific situation:
      - [X] Remove coverage sessions for removed launches
    * Java → Code templates -> Configure generated ...  →  Code  → Catch block body
      ```
-     // ${todo} Auto-generated catch block
-     throw new RuntimeException(${exception_var}..getMessage());
+     throw new RuntimeException(${exception_var}.getMessage());
      ```
    * Java → Editor
      - [X] Light bulb for quick assists
@@ -79,8 +79,7 @@ My specific situation:
        try {
 	   ${line_selection}${cursor}
        } catch (${Exception} ${exception_variable_name}) {
- 	   // ${todo}: handle exception
-           throw new RuntimeException(${exception_var}..getMessage());
+           throw new RuntimeException(${exception_var}.getMessage());
        }
        ```
      - new **sopl**:
