@@ -1,10 +1,10 @@
 # Table of Content
-≡ [Linux](#linux)<br>
-&nbsp; ⤷ [Java](#java)<br>
-&nbsp; ⤷ [Eclipse](#eclipse)<br>
-≡ [Windows](#linux)<br>
-&nbsp; ⤷ [Java](#java)<br>
-&nbsp; ⤷ [Eclipse](#eclipse-1)<br>
+* [Linux](#linux)<br>
+   * [Java](#java)<br>
+   * [Eclipse](#eclipse)<br>
+* [Windows](#linux)<br>
+   * [Java](#java)<br>
+   * [Eclipse](#eclipse-1)<br>
 
 # Java EOL
 
@@ -31,76 +31,51 @@ Download and install latest Eclipse (release 2018-09 in time of writing this). S
 # Windows
 
 My specific situation:
-* Windows 7 Pro 64 bit without administrative righs
+* Windows 10 (64 bit) without administrative righs
 * Portable application can be executed
-* Drive D: used for local data to limit (roaming) profile size
 
 ## Java
+Once a Java SE version reaches “End of Public Updates”, any further updates will be available only to Customers and accessible through My Oracle Support and via corporate auto update where applicable
 
-1. Download JDK portable installer from https://portableapps.com/apps/utilities/jdkportable64 This is an online installer (cca 1MB) that will download JDK during setup (cca 200MB download, cca 250MB installed).
-2. Run the installer. My personal install location of choice is `C:\Programs\JDK8-Portable`
+1. Download latest JDK 11 from https://jdk.java.net/11/
+2. Unpack the tarball to dedicated directory (in my case to C:\Programs\jdk-11)
 3. Open Control Panel
    1. Search for "env"
    2. Click "Edit environment variables for your account"
    3. Add new user variable:
       * Variable name: `JAVA_HOME`
-      * Variable value: `C:\Programs\JDK8-Portable`
+      * Variable value: `C:\Programs\jdk-11`
 
 ## Eclipse
 
 1. Download Eclipse from https://www.eclipse.org/downloads/packages/ , particularly _Eclipse IDE for Java Developers Windows 64-bit_
 1. Extract into C:\Programs\eclipse_<i>version</i>
 1. Create directories
-   * D:\eclipse-config
-   * D:\eclipse-workspace
+   * C:\eclipse-workspace
 1. Edit C:\Programs\eclipse_<i>version</i>\eclipse.ini. Add just before -vmargs:
    ```
    -config
-   d:/eclipse-config
+   C:/eclipse-workspace
    -data
-   d:/eclipse-config
+   C:/eclipse-workspace
    -vm
-   c:/Programs/JDK8-Portable/jre/bin/javaw.exe
+   C:/Programs/jdk-11/bin/javaw.exe
    ```
    modify existing value
    ```
-   -Dosgi.instance.area.default=D:/eclipse-workspace
+   -Dosgi.instance.area.default=C:/eclipse-workspace
    ```
-1. Drag eclipse.exe to start menu to create an item for it.
+1. In _windows explorer_ right click on eclipse.exe and choose "Pin to start".
 1. Run Eclipse and from menu choose Window → Preferences. Set:
-   * Code Recommenders → Completions
-     - [X] Subtypes - Completion Processor
    * Gradle
      - Gradle User Home: D:\gradle-data
-   * Java → Code Coverage
-     - [X] Remove coverage sessions for removed launches
-   * Java → Code style → Code templates → Configure generated ...  →  Code  → Catch block body
-     ```
-     throw new RuntimeException(${exception_var}.getMessage());
-     ```
-   * Java → Editor
-     - [X] Light bulb for quick assists
-   * Java → Editor → Content Assist
-     - [ ] Insert single proposals automatically
-     - Auto activation triggers for Java: `.abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ`
-   * Java → Editor → Templates
-     - edit **try_catch**:
-       ```
-       try {
-	   ${line_selection}${cursor}
-       } catch (${Exception} ${exception_variable_name}) {
-           throw new RuntimeException(${exception_var}.getMessage());
-       }
-       ```
-     - new **sopl**:
-       ```
-       System.out.println(${word_selection}${});${cursor}
-       ```
    * Maven → User settings
-     - User settings: `D:\maven-data\settings.xml`
+     - User settings: `C:\maven-data\settings.xml`
    * Oomph  →  Bundle pools
      - delete preconfigured pool
-     - create new pool: `D:\p2-data`
+     - create new pool: `C:\p2-data`
      - delete directory `C:\Users\<you>\.p2`
    * Team  → Git
      - Default repositoy folder: `N:\git`
+
+See more [[Eclipse configuration|Eclipse configuration]].
