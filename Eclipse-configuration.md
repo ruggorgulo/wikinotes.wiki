@@ -2,11 +2,15 @@
 
 For Eclipse version 4.9 (2018-09)
 
-Run Eclipse and from menu choose Window → Preferences. Set:
+## Menu Window → Preferences
 
 * General → Network Connections
+   - _Active provider_: Manual
    - Select HTTP and HTTPS _Proxy entries_ → Edit
    - Add _Proxy bypass_ hosts for intranet
+* General → News
+   - [ ] Enable automatic news polling
+      - This indeed seems to be an issue when Eclipse is run with Java 11.
 * Code Recommenders → Completions
   - [X] Subtypes - Completion Processor
 * Java → Code Coverage
@@ -33,3 +37,8 @@ Run Eclipse and from menu choose Window → Preferences. Set:
     ```
     System.out.println(${word_selection}${});${cursor}
        ```
+
+## Menu Help → Eclipse Marketplace
+* _Find:_ buildship
+   - Install _Buildship Gradle Integration_ if not installed yet
+
