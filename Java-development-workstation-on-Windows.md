@@ -1,6 +1,6 @@
 Table of content
 * [Preparations](#preparations)
-* [Portable apps](#portable-apps)
+* [Portable apps - optional but usefull](#portable-apps---optional-but-usefull)
 * [Git](#git-for-windows)
 * [JDK 8](#jdk-8)
 * [JDK 11](#jdk-11)
@@ -33,7 +33,7 @@ Table of content
    3. Click "Edit environment variables for your account"
    4. Edit user variable **Path**: add `C:\Programs\bin` to the front
 
-# Portable apps
+# Portable apps - optional but usefull
 
 1. Go to https://portableapps.com/apps
 1. Download apps and install them to subdirs of `C:\Programs`. Note: my experience with _PortableApps.com Platform_ is less than optimal - their control panel is too intrusive.
@@ -45,12 +45,10 @@ Table of content
       - WinSCP Portable
    * Utilities
       - 7-Zip Portable
-      - BabelMap Portable
-1. Additional usefull portable apps: Ifran View, Libre Office, Sumatra PDF or PDF-XChange Viewer or Foxit Reader, Firefox, VLC
+      - FreeCommander Portable
+1. Additional usefull portable apps: BabelMap , Irfan View, Libre Office, Sumatra PDF or PDF-XChange Viewer or Foxit Reader, Firefox, VLC
 
-Geany: my adjusted color scheme "ruggorgulo":
-   - https://github.com/ruggorgulo/wikinotes/tree/master/geany
-   - copy into `C:\Programs\GeanyPortable\App\Geany\data\colorschemes`
+Geany: my adjusted color scheme [geany/ruggorgulo.conf](/ruggorgulo/wikinotes/tree/master/geany) and copy it into `C:\Programs\GeanyPortable\App\Geany\data\colorschemes`
 
 # Git for windows
 
@@ -77,17 +75,23 @@ Now there are available lot of unix utilities, most notably
 2. Run the installer. It will download JDK during setup. My preferred target directory is `C:\JDK8-Portable`
 
 ## Direct way
-1. Download latest JDK from https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
-2. Do **not** run the installer, it requires admin rights.
-3. Note: 
-   * :+1: https://stackoverflow.com/questions/10891405/installing-jdk-without-administrator-privileges
-   * https://stackoverflow.com/questions/930265/installing-java-manually-on-windows
-   * https://www.whitebyte.info/programming/java/how-to-install-a-portable-jdk-in-windows-without-admin-rights 
+1. Download latest **Server JDK** from Java download site http://www.oracle.com/technetwork/java/javase/downloads/index.html
+   Although the download is called JRE, it contains a "normal" JDK (including the javac compiler etc.), there is just no browser integration.
+2. extract the .tar.gz into `C:\Programs`. New subdir jdk1.8.0_<i>number</i> is created.
+
+
+## Adjust user environment variables
+   1. Open Control Panel
+   2. Search for "env"
+   3. Click "Edit environment variables for your account"
+   4. Edit (or add) user variable **JAVA_HOME**: set to <tt>C:\Programs\jdk1.8.0_<i>number</i></tt>
+   5. Edit user variable **Path**: add <tt>C:\Programs\jdk1.8.0_<i>number</i></tt> after the `C:\Programs\bin`
 
 # JDK 11
 
 1. Download latest JDK 11 from https://jdk.java.net/11/
 2. Unpack the zip file to dedicated directory (in my case to `C:\Programs\jdk-11`)
+3. Do **not** change JAVA_HOME nor Path environment variables
 
 # Eclipse
 
@@ -98,7 +102,7 @@ Now there are available lot of unix utilities, most notably
    * C:\data\maven-data
    * C:\data\gradle-data
    * C:\data\p2-data
-1. Create file C:\data\maven-data\settings.xml as copy of settings.xml from here https://raw.githubusercontent.com/ruggorgulo/wikinotes/master/settings.xml
+1. Create file C:\data\maven-data\settings.xml as copy of [windows-workstation/maven/settings.xml](/ruggorgulo/wikinotes/tree/master/windows-workstation/maven)
 1. Edit C:\Programs\eclipse_<i>version</i>\eclipse.ini. Add just before -vmargs:
    ```
    -config
