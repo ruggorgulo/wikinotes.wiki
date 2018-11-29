@@ -102,7 +102,9 @@ Now there are available lot of unix utilities, most notably
    * C:\data\maven-data
    * C:\data\gradle-data
    * C:\data\p2-data
-1. Create file C:\data\maven-data\settings.xml as copy of [windows-workstation/maven/settings.xml](/ruggorgulo/wikinotes/tree/master/windows-workstation/maven)
+1. Create file C:\data\maven-data\settings.xml
+   * Get copy from [windows-workstation/maven/settings.xml](/ruggorgulo/wikinotes/tree/master/windows-workstation/maven)
+   * Edit the local file and fill in correct proxy host
 1. Edit C:\Programs\eclipse_<i>version</i>\eclipse.ini. Add just before -vmargs:
    <pre>
    -config
