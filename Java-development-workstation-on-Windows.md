@@ -104,17 +104,17 @@ Now there are available lot of unix utilities, most notably
    * C:\data\p2-data
 1. Create file C:\data\maven-data\settings.xml as copy of [windows-workstation/maven/settings.xml](/ruggorgulo/wikinotes/tree/master/windows-workstation/maven)
 1. Edit C:\Programs\eclipse_<i>version</i>\eclipse.ini. Add just before -vmargs:
-   ```
+   <pre>
    -config
    C:/data/eclipse-workspace
    -data
    C:/data/eclipse-workspace
    -vm
-   C:/Programs/JDK8-Portable/bin/javaw.exe
-   ```
+   C:/Programs/<i><u>your-installed-sdk</u></i>/bin/javaw.exe
+   </pre>
    modify existing value
    ```
-   -Dosgi.instance.area.default=C:/eclipse-workspace
+   -Dosgi.instance.area.default=C:/data/eclipse-workspace
    ```
 1. In _windows explorer_ right click on eclipse.exe and choose "Pin to start".
 1. Run Eclipse and from menu choose Window → Preferences. Set:
@@ -125,7 +125,7 @@ Now there are available lot of unix utilities, most notably
    * Oomph  →  Bundle pools
      - delete preconfigured pool
      - create new pool: `C:\data\p2-data`
-     - delete directory `C:\Users\<you>\.p2`
+     - delete directory <tt>C:\Users\\<i>you</i>\\.p2</tt>
    * Team  → Git
      - Default repositoy folder: `N:\git`
 
