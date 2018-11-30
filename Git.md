@@ -1,13 +1,97 @@
-# Git
+# Git Reference
+https://git-scm.com/docs
 
-### Http Proxy
+# Git Books
 
-##### Global:
+The **Pro Git** book, by Scott Chacon and Ben Straub. Released under the Creative Commons Attribution Non Commercial Share Alike 3.0 license.
+Online + pdf + epub + mobi:<br>
+https://git-scm.com/book/en/v2
+
+The **Git Magic** book by Ben Lynn. Released under the GNU General Public License version 3
+Online + pdf + epub:<br>
+http://www-cs-students.stanford.edu/~blynn/gitmagic/index.html
+
+Free PDF + EPUB reader for windows (portable app):<br>
+https://portableapps.com/apps/office/sumatra_pdf_portable
+
+# Git Cheat Sheet
+
+## Make changes
+Review edits and craft a commit transaction
+* `git status` list all new or modified files to be committed 
+* `git diff` show file differences not yet staged 
+* `git add [file]` snapshot the file in preparation for versioning 
+* `git diff --staged` show file differences between staging and the last file version 
+* `git reset [file]` unstage the file, but preserve its contents
+* `git commit -m '[descriptive message]'` record file snapshots permanently in version history 
+
+## Review history
+Browse and inspect the evolution of project files
+* `git log` list version history for the current branch 
+* `git log --follow [file]` list version history for the file, including renames
+* `git diff [first-branch]...[second-branch]` show content differences between two branches
+* `git show [commit]` output metadata and content changes of the specified commit
+
+
+## Refactor file names
+Relocate and remove versioned files
+* `git rm [file]` delete the file from the working directory and stages the deletion
+* `git rm --cached [file]` remove the file from version control but preserves the file locally 
+* `git mv [file-original] [file-renamed]` Change the file name and prepare it for commit
+
+## Suppress tracking
+Exclude temporary files and paths
+* ```
+   *.log
+   build/
+   temp-*
+   ```
+   A text file named .gitignore suppresses accidental versioning of files and paths matching the specified patterns
+* `git ls-files --others --ignored --exclude-standard` list all ignored files in this project 
+
+
+### Branching and merging
+Name a series of commits and combine completed efforts
+* `git branch` list all local branches in the current repository
+* `git checkout [branch-name]` switch to the specified branch (local or remote) and update working directory 
+* `git merge [branch-name]` combine the specified branch’s history into the current branch
+* `git mergetool` resolve merge conflicts using your configured merge tool (e.g. Meld)
+* `git branch [branch-name]` create a new branch
+* `git branch -d [branch-name]` delete the specified branch 
+
+## Save fragments
+Shelve and restore incomplete changes
+* `git stash` temporarily store all modified tracked files 
+* `git stash pop` restore the most recently stashed files
+* `git stash list` list all stashed changesets
+*`git stash drop`  discard the most recently stashed changeset
+
+## Synchronize GitHub
+Register a remote (URL) and exchange repository history
+* `git clone [url]` get remote repository to local computer
+* `git fetch [remote]` download all history from the remote repository
+* `git merge [remote]/[branch]` combine the remote branch into the current local branch
+* `git push [remote] [branch]` upload all local branch commits to GitHub
+* `git pull` download bookmark history and incorporates changes
+
+
+## Http Proxy
+
+#### Global
+It's not optimal for mixed environments (e.g. public git behind proxy, company git directly connected)
 ```
 git config --global http.proxy http://myusername:mypassword@myproxyserver:8080
 ```
 
-##### Single repository:
+#### Single repository - easy way
+```
+export HTTPS_PROXY=user:password@proxy.example.com:8080
+git clone 'https://githttps://github.com/ruggorgulo/wikinotes.git'
+git config http.proxy http://user:password@proxy.example.com:8080
+```
+Don't worry about https. As long as the specified proxy server supports http, and https, then one entry in the config file will suffice.
+
+#### Single repository - complicated way
 
 1. create local directory:
    ```
