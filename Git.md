@@ -1,5 +1,6 @@
-# Git Reference
-https://git-scm.com/docs
+# Documentation
+* https://git-scm.com/docs
+* https://help.github.com/
 
 # Git Books
 
@@ -15,6 +16,22 @@ Free PDF + EPUB reader for windows (portable app):<br>
 https://portableapps.com/apps/office/sumatra_pdf_portable
 
 # Git Cheat Sheet
+
+## Clone
+
+#### Behind proxy
+```
+export HTTPS_PROXY=user:password@proxy.example.com:8080
+git clone 'https://githttps://github.com/ruggorgulo/wikinotes.git'
+git config http.proxy http://user:password@proxy.example.com:8080
+```
+Don't worry about https. As long as the specified proxy server supports http, and https, then one entry in the config file will suffice.
+
+#### Configure
+```
+git config user.name "Mona Lisa"
+git config user.email "email@example.com"
+```
 
 ## Make changes
 Review edits and craft a commit transaction
@@ -75,23 +92,7 @@ Register a remote (URL) and exchange repository history
 * `git pull` download bookmark history and incorporates changes
 
 
-## Http Proxy
-
-#### Global
-It's not optimal for mixed environments (e.g. public git behind proxy, company git directly connected)
-```
-git config --global http.proxy http://myusername:mypassword@myproxyserver:8080
-```
-
-#### Single repository - easy way
-```
-export HTTPS_PROXY=user:password@proxy.example.com:8080
-git clone 'https://githttps://github.com/ruggorgulo/wikinotes.git'
-git config http.proxy http://user:password@proxy.example.com:8080
-```
-Don't worry about https. As long as the specified proxy server supports http, and https, then one entry in the config file will suffice.
-
-#### Single repository - complicated way
+## Http Proxy - the complicated way
 
 1. create local directory:
    ```
