@@ -1,6 +1,7 @@
 Table of content
 * [Preparations](#preparations)
 * [Portable apps - optional but usefull](#portable-apps---optional-but-usefull)
+* [Meld](#meld)
 * [Git](#git-for-windows)
 * [JDK 8](#jdk-8)
 * [JDK 11](#jdk-11)
@@ -46,9 +47,27 @@ Table of content
    * Utilities
       - 7-Zip Portable
       - FreeCommander Portable
-1. Additional usefull portable apps: BabelMap , Irfan View, Libre Office, Sumatra PDF or PDF-XChange Viewer or Foxit Reader, Firefox, VLC
+      - BabelMap 
+1. Additional usefull portable apps: Irfan View, Libre Office, Sumatra PDF or PDF-XChange Viewer or Foxit Reader, Firefox, VLC
 
 Geany: my adjusted color scheme [geany/ruggorgulo.conf](/ruggorgulo/wikinotes/tree/master/geany) and copy it into `C:\Programs\GeanyPortable\App\Geany\data\colorschemes`
+
+# Meld
+
+Meld is a visual diff and merge tool targeted at developers. Unfortunaltely the official verson from http://meldmerge.org/ is not portable and requires admin rights.
+1. Download portable windows version
+   * Check https://portableapps.com/apps whether Meld is available
+   * or download from https://sourceforge.net/projects/mwayne/files/MeldPortable/
+2. Run the installer. If windows defender complains, then click on "More info" and then click "Run anyway"
+   * Select destination directory C:\Programs\MeldPortable
+3. Add Meld to FreeCommander as compare program
+   * Tools → Settings → Programs → Compare files
+     * Filter: `☑ *.*`
+     * Program: `C:\Programs\MeldPortable\App\Meld\Meld.exe`
+     * Parameters: `%FileCompare1% %FileCompare2%`
+4. Open _File Explorer_, navigate to `C:\Programs\PortableMeld\App\Meld` and find Meld
+   * Windows 7 - drag it to _Start_ menu
+   * Windows 10 - right click and choose _Pin to Start_
 
 # Git for windows
 
