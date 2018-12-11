@@ -4,26 +4,34 @@ For Eclipse version 4.9 (2018-09)
 
 ## Menu Window → Preferences
 
+* General → Editors → Text Editors →  Spelling
+   - [ ] Enable spell checking
 * General → Network Connections
    - _Active provider_: Manual
    - Select HTTP and HTTPS _Proxy entries_ → Edit
-   - Add _Proxy bypass_ hosts for intranet
+   - Add _Proxy bypass_ hosts for intranet (e.g. **internal git server**)
 * General → News
    - [ ] Enable automatic news polling
       - This indeed seems to be an issue when Eclipse is run with Java 11.
 * Code Recommenders → Completions
-  - [X] Subtypes - Completion Processor
+   - [X] Subtypes - Completion Processor
 * Java → Code Coverage
-  - [X] Remove coverage sessions for removed launches
+   - [X] Remove coverage sessions for removed launches
 * Java → Code style → Code templates → Configure generated ...  →  Code  → Catch block body
-  ```
-  throw new RuntimeException(${exception_var}.getMessage());
-  ```
+   ```
+   throw new RuntimeException(${exception_var}.getMessage());
+   ```
 * Java → Editor
-  - [X] Light bulb for quick assists
+   - [X] Light bulb for quick assists
 * Java → Editor → Content Assist
-  - [ ] Insert single proposals automatically
-  - Auto activation triggers for Java: `.abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ`
+   - [ ] Insert single proposals automatically
+   - [X] Hide deprecated references
+   - Auto activation triggers for Java: `.abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ`
+* Java → Editor → Content Assist → Advanced
+   - untick all except these, order cycling in bottom part:
+   - [X] Template Proposals
+   - [X] Adaptive Template Proposals (Code Recommenders)
+   - [X] Java Proposals (Code Recommenders)
 * Java → Editor → Templates
   - edit **try_catch**:
     ```
