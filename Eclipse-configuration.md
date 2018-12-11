@@ -49,4 +49,9 @@ For Eclipse version 4.9 (2018-09)
 ## Menu Help → Eclipse Marketplace
 * _Find:_ buildship
    - Install _Buildship Gradle Integration_ if not installed yet
+* _Find:_ batch
+   - Install _Batch Editor_
+* _Find:_ bash
+   - Install _Bash Editor_
+* _Find:_ LiClipseText
 
