@@ -27,6 +27,8 @@ For Eclipse version 4.9 (2018-09)
    - [ ] Insert single proposals automatically
    - [X] Hide deprecated references
    - Auto activation triggers for Java: `.abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ`
+* Java → Editor → Content Assist
+   - [X] Disable insertion triggers except 'Enter' _(only Eclipse 4.10+)_
 * Java → Editor → Content Assist → Advanced
    - untick all except these, order cycling in bottom part:
    - [X] Template Proposals
