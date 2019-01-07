@@ -10,10 +10,10 @@ For Eclipse version 4.9 (2018-09)
    - _Active provider_: Manual
    - Select HTTP and HTTPS _Proxy entries_ → Edit
    - Add _Proxy bypass_ hosts for intranet (e.g. **internal git server**)
-* General → News
+* General → News _(not in 4.10+)_
    - [ ] Enable automatic news polling
       - This indeed seems to be an issue when Eclipse is run with Java 11.
-* Code Recommenders → Completions
+* Code Recommenders → Completions  _(not in 4.10+)_
    - [X] Subtypes - Completion Processor
 * Java → Code Coverage
    - [X] Remove coverage sessions for removed launches
@@ -28,11 +28,12 @@ For Eclipse version 4.9 (2018-09)
    - [X] Hide deprecated references
    - Auto activation triggers for Java: `.abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ`
 * Java → Editor → Content Assist
+   - [ ] Insert single proposals automatically
    - [X] Disable insertion triggers except 'Enter' _(only Eclipse 4.10+)_
 * Java → Editor → Content Assist → Advanced
    - untick all except these, order cycling in bottom part:
    - [X] Template Proposals
-   - [X] Adaptive Template Proposals (Code Recommenders)
+   - [X] Adaptive Template Proposals (Code Recommenders) _(not in 4.10+)_
    - [X] Java Proposals (Code Recommenders)
 * Java → Editor → Templates
   - edit **try_catch**:
