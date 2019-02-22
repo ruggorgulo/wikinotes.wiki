@@ -77,8 +77,19 @@ Meld is a visual diff and merge tool targeted at developers. Unfortunaltely the 
 3. Open _File Explorer_, navigate to C:\Programs\PortableGit and find _git-bash_
    * Windows 7 - drag it to _Start_ menu
    * Windows 10 - right click and choose _Pin to Start_
+4. set Meld as git mergetool and git difftool 
+   ```
+   git config --global merge.tool meld
+   git config --global mergetool.meld.path "C:/Programs/MeldPortable/App/Meld/Meld.exe"
+   git config --global diff.tool meld
+   git config --global difftool.meld.path "C:/Programs/MeldPortable/App/Meld/Meld.exe"
+   ```
+   and enjoy `git mergetool` and `git difftool` - they use the Meld now.
+   See also
+      * https://git-scm.com/docs/git-mergetool
+      * https://git-scm.com/docs/git-difftool
 
-Now there are available lot of unix utilities, most notably
+With the Git also comes lot of unix utilities, most notably
 * git
 * bash
 * curl
