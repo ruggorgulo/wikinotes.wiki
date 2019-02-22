@@ -1,19 +1,25 @@
+### Contents
+* [Proxy settings](#proxy-settings)
+* Installation
+   * [Installation on Linux](#installation-on-linux)
+   * [Installation on Windows](#installation-on-windows)
+* [New project creation](#new-project-creation)
+ 
+
 Maven in 5 Minutes: https://maven.apache.org/guides/getting-started/maven-in-five-minutes.html
 
-# New project creation
+# Proxy settings
 
-See http://maven.apache.org/archetype/maven-archetype-plugin/usage.html<br/>
-See http://maven.apache.org/archetype/maven-archetype-plugin/archetype-repository.html
-
-As of Maven Archetype Plugin 3.0.0 the archetype resolution has changed. It is not possible anymore to specify the repository via the commandline, but instead the repositories as already specified for Maven are used. This means that also the mirrors and proxies are respected.
-
-If you are behind http proxy, adjust maven configuration (linux: ${user.home}/.m2/settings.xml , windows: C:/Programs/apache-maven-3.5.3/conf/settings.xml):
+If you are behind http proxy, adjust maven configuration (
+linux: `${user.home}/.m2/settings.xml` ,
+windows: `C:/Programs/apache-maven-3.5.3/conf/settings.xml`
+):
 ```XML
 <settings>
   ...
   <proxies>
    <proxy>
-      <id>deutsche-boerse</id>
+      <id>my-proxy</id>
       <active>true</active>
       <protocol>http</protocol>
       <username></username>
@@ -26,44 +32,14 @@ If you are behind http proxy, adjust maven configuration (linux: ${user.home}/.m
   ...
 </settings>
 ```
+# Installation
 
-Run `mvn archetype:generate` and choose:
-   1. _archetype_ either
-      - j2ee-simple (A simple J2EE Java application)
-      - quickstart
-   2. _version_ the newest one is probably the best
-   3. _groupId_ the java package "common path" part, e.g. com.company
-   4. _artifactId_ the java package part just after the groupId, e.g. parser
-   5. _version_ usually 1.0
-   6. _package_ the groupId and artifact joined together, e.g. com.clearing.ccp.parser
+## Installation on Linux
 
-It results in in following directory structure on disk
-```
-project
-|-- pom.xml
-`-- src
-    |-- main
-    |   `-- java
-    |       `-- com
-    |           `-- company
-    |               `-- project
-    |                   `-- App.java
-    `-- test
-        `-- java
-            `-- com
-                `-- company
-                    `-- project
-                        `-- AppTest.java
+Use `unzip` or `7z` to extract the archive. If I don't have 7z installed, then install it first:
+`yum install p7zip p7zip-plugins` (Debian/Ubuntu: `apt-get install p7zip-full`)
 
-11 directories, 3 files
-```
-
-# Linux
-
-If you don't have 7z installed, the install it first:
-`yum install p7zip p7zip-plugins`
-
-See https://www.unixmen.com/install-apache-ant-maven-tomcat-centos-76-5/
+See also https://www.unixmen.com/install-apache-ant-maven-tomcat-centos-76-5/
 
 1. Download and unpack into /opt
    ```Shell
@@ -81,13 +57,13 @@ See https://www.unixmen.com/install-apache-ant-maven-tomcat-centos-76-5/
    export PATH MAVEN_HOME
    ``` 
 
-# Windows
+## Installation on Windows
 
 1. download latest maven ZIP file from http://www-eu.apache.org/dist/maven/maven-3/
 1. Unpack it somewhere (e.g. to `C:/Programs/apache-maven-3.5.3`)
-1. somewhere on the PATH (I use `C:/Programs/bin`) store two files (one is for "Commnad prompt" window, other one is for "Git Bash" window):
+1. somewhere on the PATH (I use `C:/Programs/bin`) store two files (one is for "Command prompt" window, other one is for "Git Bash" window):
 
-for "Commnad prompt" window
+for "Command prompt" window
 ```Batchfile
 @REM Apache Maven Startup  for my very custom directories
 @REM   JAVA_HOME          Must point at your Java Development Kit installation.
@@ -111,3 +87,41 @@ export PATH="$JAVA_HOME/bin:$PATH"
 MAVEN_HOME='/c/Programs/apache-maven-3.5.3'
 exec "$MAVEN_HOME/bin/mvn" "$@"
 ```
+
+# New project creation
+
+See http://maven.apache.org/archetype/maven-archetype-plugin/usage.html<br/>
+See http://maven.apache.org/archetype/maven-archetype-plugin/archetype-repository.html
+
+
+Run `mvn archetype:generate` and choose:
+   1. _archetype_ either
+      - j2ee-simple (A simple J2EE Java application)
+      - quickstart
+   2. _version_ the newest one is probably the best
+   3. _groupId_ the java package "common path" part, e.g. `com.company`
+   4. _artifactId_ the java package part just after the groupId, e.g. `project`
+   5. _version_ usually `1.0`
+   6. _package_ the groupId and artifact joined together, e.g. `com.company.project`
+
+It results in in following directory structure on disk
+```
+project
+|-- pom.xml
+`-- src
+    |-- main
+    |   `-- java
+    |       `-- com
+    |           `-- company
+    |               `-- project
+    |                   `-- App.java
+    `-- test
+        `-- java
+            `-- com
+                `-- company
+                    `-- project
+                        `-- AppTest.java
+
+11 directories, 3 files
+```
+
