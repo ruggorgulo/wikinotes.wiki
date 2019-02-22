@@ -1,6 +1,7 @@
 # Documentation
 * https://git-scm.com/docs
 * https://help.github.com/
+* https://githowto.com/
 
 # Git Books
 
@@ -14,6 +15,24 @@ http://www-cs-students.stanford.edu/~blynn/gitmagic/index.html
 
 Free PDF + EPUB reader for windows (portable app):<br>
 https://portableapps.com/apps/office/sumatra_pdf_portable
+
+# Configuration
+
+#### set Meld as git mergetool and git difftool (linux)
+```
+git config --global merge.tool meld
+git config --global diff.tool meld
+```
+additionally on Windows
+```
+git config --global mergetool.meld.path "C:/Programs/MeldPortable/App/Meld/Meld.exe"
+git config --global difftool.meld.path "C:/Programs/MeldPortable/App/Meld/Meld.exe"
+```
+See also
+* https://git-scm.com/docs/git-mergetool
+* https://git-scm.com/docs/git-difftool
+
+
 
 # Git Cheat Sheet
 
