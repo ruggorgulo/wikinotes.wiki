@@ -1,5 +1,8 @@
 # "Design Patterns Uncovered" Series on dzone.com
 
+* [Series Overview](https://dzone.com/articles/design-patterns-overview)
+* [Design Patterns Refcard](http://refcardz.dzone.com/refcardz/design-patterns)
+
 ## Creational Patterns
 
    * [Abstract Factory](https://dzone.com/articles/design-patterns-abstract-factory)
