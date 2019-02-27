@@ -3,6 +3,9 @@
 * https://help.github.com/
 * https://githowto.com/
 
+# Stored password on windows
+Open Control panel (the classic one, not Windows 10 settings). Go to User Acounts → Credential Manager → Windows Credentials. Find the guilty one, remove it.
+
 # Git Books
 
 The **Pro Git** book, by Scott Chacon and Ben Straub. Released under the Creative Commons Attribution Non Commercial Share Alike 3.0 license.
