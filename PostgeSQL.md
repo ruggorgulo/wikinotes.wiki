@@ -1,9 +1,53 @@
 # PostgreSQL documentation and tutorials
-   * PostgreSQL Tutorial http://www.postgresqltutorial.com/
-   * PostgreSQL Tutorial https://www.tutorialspoint.com/postgresql/index.htm
-   * PostgreSQL Tutorial https://www.techonthenet.com/postgresql/index.php
-   * PostgreSQL Documentation
-      * local v9.4 file:///C:/Programs/postgresql-9.4.17/doc/postgresql/html/index.html
-      * v 9.4 https://www.postgresql.org/docs/9.4/static/index.html
-      * v 9.6 https://www.postgresql.org/docs/9.6/static/index.html
-      * v 10.0  https://www.postgresql.org/docs/10/static/index.html
+* PostgreSQL Tutorials:
+   * http://www.postgresqltutorial.com/
+   * https://www.tutorialspoint.com/postgresql/index.htm
+   * https://www.techonthenet.com/postgresql/index.php
+* PostgreSQL Documentation
+   * https://www.postgresql.org/docs/current/index.html
+
+# Tips & tricks
+
+### Import CSV file data into a PostgreSQL table
+Create your table:
+```
+CREATE TABLE currency (
+    country varchar(50),
+    currency varchar(50),
+    iso_code char(3)      -- ISO-4127
+);
+```
+
+Copy data from your CSV file to the table. Needs permission to use COPY (which work on the db server):
+```
+COPY currency FROM '/path/to/csv/currency_data.txt' WITH (FORMAT csv);
+```
+
+in _psql_ client you can use \copy instead (which works in the db client only)
+```
+\copy currency FROM '/path/to/csv/currency_data.txt' DELIMITER ',' CSV
+```
+
+You can also specify the columns to read:
+```
+\copy currency (country,cyrrency,iso_code) FROM '/path/to/csv/currency_data.txt' DELIMITER ',' CSV
+```
+
+
+
+# PostgreSQL portable on Windows 7
+
+1. Get binaries for Windows. Choose the zip archive.<br>
+   https://www.enterprisedb.com/download-postgresql-binaries
+
+2. Copy the batch files into the root of the postgresql folder.
+
+3. Adjust PDGATA variables and create the folder. It is better to have the data on local disk drive.
+
+4. For first time use, uncomment out the (initdb step)
+
+5. Run the batch file `start-server.bat` to start database.
+
+6. Run the batch file `psql-cmd.bat` to have command prompt for db management.
+
+7. There is pgAdmin4.exe (or pgAdmin3.exe for older versions) in the bin subdirectory.
