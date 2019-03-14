@@ -29,10 +29,12 @@
 
 ### Articles
 
-Connecting to GitHub with SSH https://help.github.com/en/articles/connecting-to-github-with-ssh
-* [Checking for existing SSH keys](https://help.github.com/en/articles/checking-for-existing-ssh-keys)
-* [Generating a new SSH key and adding it to the ssh-agent](https://help.github.com/en/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
-* [Working with SSH key passphrases](https://help.github.com/en/articles/working-with-ssh-key-passphrases)
+* Connecting to GitHub with SSH https://help.github.com/en/articles/connecting-to-github-with-ssh
+   * [Checking for existing SSH keys](https://help.github.com/en/articles/checking-for-existing-ssh-keys)
+   * [Generating a new SSH key and adding it to the ssh-agent](https://help.github.com/en/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
+   * [Working with SSH key passphrases](https://help.github.com/en/articles/working-with-ssh-key-passphrases)
+* Git Stash Tutorial  https://www.atlassian.com/git/tutorials/saving-changes/git-stash
+ 
 
 ###  Books
 
