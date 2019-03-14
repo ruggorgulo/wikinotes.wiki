@@ -72,10 +72,15 @@ See also
 
 # Tricks
 
-## SSH keypair authentication
-Connecting to GitHub with SSH https://help.github.com/en/articles/connecting-to-github-with-ssh
+### SSH keypair authentication
+On Linux Mint Mate 19:
+* Generate key pair `ssh-keygen -t rsa -b 4096 -C "your_email@example.com"` (substituting in your GitHub email address)
+* Add your SSH __private__ key to the ssh-agent `ssh-add ~/.ssh/id_rsa`
+* Add the __public__ key to GitHub: Settings → SSH and GPG keys → New SSH key. Paste the key content here
 
-## Stored password on windows
+See also: Connecting to GitHub with SSH https://help.github.com/en/articles/connecting-to-github-with-ssh
+
+### Stored password on windows
 Open Control panel (the classic one, not Windows 10 settings). Go to User Acounts → Credential Manager → Windows Credentials. Find the guilty one, remove it.
 
 # Git Cheat Sheet
