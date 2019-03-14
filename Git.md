@@ -8,6 +8,7 @@
 * Tricks
    * [SSH keypair authentication](#ssh-keypair-authentication)
    * [Stored password on windows](#stored-password-on-windows)
+   * [Fetch from "common" repo, push to "private" repo](#fetch-from-common-repo-push-to-private-repo)
 * Cheat sheet
    * Clone
    * Make changes
@@ -82,6 +83,14 @@ See also: Connecting to GitHub with SSH https://help.github.com/en/articles/conn
 
 ### Stored password on windows
 Open Control panel (the classic one, not Windows 10 settings). Go to User Acounts → Credential Manager → Windows Credentials. Find the guilty one, remove it.
+
+### Fetch from "common" repo, push to "private" repo
+1. clone the "fetching" repo
+2. `git remote -v` print all remotes
+3. `git remote set-url --push origin another_repo` change the remote repo just for the pushes
+4. `git remote -v` print all remotes
+
+
 
 # Git Cheat Sheet
 
