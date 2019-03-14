@@ -1,12 +1,40 @@
+### Table of content
+
+* Documentation
+   * [Documentation Links](#documentation-links)
+   * [Articles](#articles)
+   * [Books](#books)
+* [Configuration](#configuration)
+* Tricks
+   * [SSH keypair authentication](#ssh-keypair-authentication)
+   * [Stored password on windows](#stored-password-on-windows)
+* Cheat sheet
+   * Clone
+   * Make changes
+   * Review history
+   * Refactor file names
+   * Suppress tracking
+   * Branching and merging
+   * Stash
+   * Synchronize GitHub
+
+
+
 # Documentation
+
+### Documentation Links
 * https://git-scm.com/docs
 * https://help.github.com/
 * https://githowto.com/
 
-# Stored password on windows
-Open Control panel (the classic one, not Windows 10 settings). Go to User Acounts → Credential Manager → Windows Credentials. Find the guilty one, remove it.
+### Articles
 
-# Git Books
+Connecting to GitHub with SSH https://help.github.com/en/articles/connecting-to-github-with-ssh
+* [Checking for existing SSH keys](https://help.github.com/en/articles/checking-for-existing-ssh-keys)
+* [Generating a new SSH key and adding it to the ssh-agent](https://help.github.com/en/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
+* [Working with SSH key passphrases](https://help.github.com/en/articles/working-with-ssh-key-passphrases)
+
+###  Books
 
 The **Pro Git** book, by Scott Chacon and Ben Straub. Released under the Creative Commons Attribution Non Commercial Share Alike 3.0 license.
 Online + pdf + epub + mobi:<br>
@@ -26,16 +54,27 @@ https://portableapps.com/apps/office/sumatra_pdf_portable
 git config --global merge.tool meld
 git config --global diff.tool meld
 ```
+
 additionally on Windows
 ```
 git config --global mergetool.meld.path "C:/Programs/MeldPortable/App/Meld/Meld.exe"
 git config --global difftool.meld.path "C:/Programs/MeldPortable/App/Meld/Meld.exe"
 ```
+
 See also
 * https://git-scm.com/docs/git-mergetool
 * https://git-scm.com/docs/git-difftool
+* Portable Apps https://portableapps.com/apps
+* Meld Portable https://sourceforge.net/projects/mwayne/files/MeldPortable/
 
 
+# Tricks
+
+## SSH keypair authentication
+Connecting to GitHub with SSH https://help.github.com/en/articles/connecting-to-github-with-ssh
+
+## Stored password on windows
+Open Control panel (the classic one, not Windows 10 settings). Go to User Acounts → Credential Manager → Windows Credentials. Find the guilty one, remove it.
 
 # Git Cheat Sheet
 
@@ -89,7 +128,7 @@ Exclude temporary files and paths
 * `git ls-files --others --ignored --exclude-standard` list all ignored files in this project 
 
 
-### Branching and merging
+## Branching and merging
 Name a series of commits and combine completed efforts
 * `git branch` list all local branches in the current repository
 * `git checkout [branch-name]` switch to the specified branch (local or remote) and update working directory 
@@ -98,7 +137,7 @@ Name a series of commits and combine completed efforts
 * `git branch [branch-name]` create a new branch
 * `git branch -d [branch-name]` delete the specified branch 
 
-## Save fragments
+## Stash
 Shelve and restore incomplete changes
 * `git stash` temporarily store all modified tracked files 
 * `git stash pop` restore the most recently stashed files
