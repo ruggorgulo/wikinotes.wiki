@@ -7,3 +7,5 @@ Add the Lombok IntelliJ plugin
 * Search for _Lombok Plugin_
 * Click on _Install_ button
 * Click on _Restart IDE_
+* Enable Annotation Processing under Settings → Build → Compiler → Annotation Processors
+
