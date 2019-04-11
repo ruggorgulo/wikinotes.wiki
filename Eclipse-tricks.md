@@ -1,5 +1,22 @@
 🠂 🠆 🠊 🠒 🠖 🠚 🠞 🠢 🠦 🠪 🠮 🠲 🠺 🠾 🡂 🡆 🡒 🡢 🡪 🡲 🡺 🢂 🢂
 
+# Kotlin classes in Java maven project
+
+see https://stackoverflow.com/questions/42496708/cant-get-kotlin-classes-in-java-maven-project-to-work-eclipse
+
+First install Kotlin  plugin:
+1. menu Help 🠊 Eclipse Marketplace ...
+1. search for Kotlin
+1. install "Kotlin Plugin for Eclipse"
+
+Eclipse doesn't recognize `src/main/kotlin` as source directory.
+1. add the directory to the classpath manually:
+   1. right-click on the project 🠊 Properties ...
+   1. properties of project 🠊 Java Build Path 🠊 Source tab 🠊 Add Folder...
+1. Remove and Add Kotlin Nature to reindex Kotlin files in the project.
+   1. right-click on the project 🠊 Configure Kotlin 🠊 Remove Kotlin Nature
+   1. right-click on the project 🠊 Configure Kotlin 🠊 Add Kotlin Nature
+
 # Running Junit Tests from Eclipse
 
 see https://www.toolsqa.com/java/junit-framework/running-junit-tests-eclipse/
