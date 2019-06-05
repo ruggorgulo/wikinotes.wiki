@@ -1,4 +1,5 @@
 ### Contents
+* [Tips and tricks](#tips-and-tricks)
 * [Proxy settings](#proxy-settings)
 * Installation
    * [Installation on Linux](#installation-on-linux)
@@ -7,6 +8,25 @@
  
 
 Maven in 5 Minutes: https://maven.apache.org/guides/getting-started/maven-in-five-minutes.html
+
+# Tips and tricks
+
+##### Dependency tree
+
+```
+mvn dependency:tree
+```
+* As of Maven 3.5.0 and maven-dependency-plugin 2.8, `-DoutputFile=/path/to/file.txt` works with no warning.
+* mvn dependency:tree does not print transitive dependencies through the parent pom, making this unappropriate for debugging purposes
+
+Adding the
+```xml
+<plugin>
+    <groupId>org.apache.servicemix.tooling</groupId>
+    <artifactId>depends-maven-plugin</artifactId>
+</plugin>
+```
+plugin produces a classes/META-INF/maven/dependencies.properties file with the project dependencies easily parseable.
 
 # Proxy settings
 
