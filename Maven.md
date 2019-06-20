@@ -6,8 +6,14 @@
    * [Installation on Windows](#installation-on-windows)
 * [New project creation](#new-project-creation)
  
+### Links
+* Maven in 5 Minutes: https://maven.apache.org/guides/getting-started/maven-in-five-minutes.html
+* Settings Reference: https://maven.apache.org/settings.html
 
-Maven in 5 Minutes: https://maven.apache.org/guides/getting-started/maven-in-five-minutes.html
+#### Plugins
+* Apache Maven Assembly Plugin: http://maven.apache.org/plugins/maven-assembly-plugin/index.html
+* Application Assembler Maven Plugin: http://www.mojohaus.org/appassembler/appassembler-maven-plugin/index.html
+
 
 # Tips and tricks
 
