@@ -90,7 +90,13 @@ Open Control panel (the classic one, not Windows 10 settings). Go to User Acount
 3. `git remote set-url --push origin another_repo` change the remote repo just for the pushes
 4. `git remote -v` print all remotes
 
+### Remove last commit from remote git repository
+Be careful that this will create an "alternate reality" for people who have already fetch/pulled/cloned from the remote repository.
+1. remove commit locally:  `git reset HEAD^`
+2. force-push the new HEAD commit: `git push origin +HEAD`
 
+If you want to still have it in your local repository and only remove it from the remote, then you can use:<br/>
+`git push origin +HEAD^:<name of your branch, most likely 'master'>`
 
 # Git Cheat Sheet
 
