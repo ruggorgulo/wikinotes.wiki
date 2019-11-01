@@ -1,3 +1,10 @@
+### Gui client
+
+```
+sudo apt-get install pgadmin3
+```
+
+
 ### Postgres docker image
 
 ##### Where to Store Data
@@ -19,5 +26,5 @@
 * Restore database
    ```
    docker exec -it some-postgres /bin/sh
-   gunzip /tmp/backupfile.sql.gz |  psql -U postgres postgres
+   gunzip -c /tmp/backupfile.sql.gz |  psql -U postgres postgres
    ```
