@@ -16,4 +16,8 @@
    ```
    docker run --name some-postgres -v /my/own/datadir:/var/lib/postgresql/data -v /my/path/backupfile.sql.gz:/tmp/backupfile.sql.gz -d postgres:tag
    ```
-
+* Restore database
+   ```
+   docker exec -it some-postgres /bin/sh
+   gunzip /tmp/backupfile.sql.gz |  psql -U postgres postgres
+   ```
