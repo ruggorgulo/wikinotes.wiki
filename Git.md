@@ -98,6 +98,33 @@ Be careful that this will create an "alternate reality" for people who have alre
 If you want to still have it in your local repository and only remove it from the remote, then you can use:<br/>
 `git push origin +HEAD^:<name of your branch, most likely 'master'>`
 
+### Diff single commit
+
+Use `git show 15dc8` It'll show you the log message for the commit, and the diff of that particular commit.
+If you want only diff, you can use `git diff-tree -p 15dc8`
+
+Use: git diff 15dc8^! _The r1^@ notation means all parents of r1. r1^! includes commit r1 but excludes all of its parents._ This means that you can use 15dc8^! as a shorthand for 15dc8^..15dc8 anywhere in git where revisions are needed. For diff command the git diff 15dc8^..15dc8 is understood as git diff 15dc8^ 15dc8, which means the difference between parent of commit (15dc8^) and commit (15dc8).
+
+### Git log to get commits only for a specific branch
+
+I want to list all commits that are only part of a specific branch.
+
+With the following, it lists all the commits from the branch, but also from the parent (master)
+```
+git log mybranch
+```
+
+The other option I found, was to exclude the commits reachable by master and gives me what I want, BUT I would like to avoid the need of knowing the other branches names.
+```
+git log mybranch --not master
+```
+
+Ignore merger from master
+```
+git log --oneline --no-merges master..
+```
+
+
 # Git Cheat Sheet
 
 ## Clone
