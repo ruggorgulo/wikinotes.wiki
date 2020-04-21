@@ -1,13 +1,16 @@
 ### Table of Content
 ⩺ [Terminology](#terminology)<br/>
-⩺ [Generate keys using PuTTYGen](#generate-keys-using-puttygen)<br/>
-⩺ [Generate keys using ssh-keygen on Linux](#generate-keys-using-ssh-keygen)<br/>
+⩺ Generate keys<br/>
+&nbsp; ⤷ [PuTTYGen](#generate-keys-using-puttygen)<br/>
+&nbsp; ⤷ [ssh-keygen on Linux](#generate-keys-using-ssh-keygen-on-linux)<br/>
+&nbsp; ⤷ [ssh-keygen on Windows 10](#generate-keys-using-ssh-keygen-on-windows-10)<br/>
 ⩺ Install the Public Key on the remote host<br/>
-&nbsp; ⤷ [OpenVMS host](#openvms-host)<br/>
 &nbsp; ⤷ [Linux Host](#linux-host)<br/>
-⩺ [Install the private key in PuTTY](#install-the-private-key-in-putty)<br/>
-⩺ [Install the private key in WinSCP](#install-the-private-key-in-winscp)<br/>
-⩺ [Install the private key in TurboFTP](#install-the-private-key-in-turboftp)<br/>
+&nbsp; ⤷ [OpenVMS host](#openvms-host)<br/>
+⩺ Install the private key in<br/>
+&nbsp; ⤷ [PuTTY](#install-the-private-key-in-putty)<br/>
+&nbsp; ⤷ [WinSCP](#install-the-private-key-in-winscp)<br/>
+&nbsp; ⤷ [TurboFTP](#install-the-private-key-in-turboftp)<br/>
 ⩺ [Generate SSH keys on VMS box (For the brave souls)](#generate-ssh-keys-on-vms-box)<br/>
 
 ***
@@ -42,36 +45,23 @@ A user public key is a counterpart to user private key. They are generated at th
 # Generate keys using ssh-keygen on Linux
 
 1. Log into your Linux account which you want to connect to the remote system.
-
     * At the prompt write `ssh-keygen`.
     * When asked enter the desired name for the key pair (default is fine as well), leave the standard location ~/.ssh/ .
-
-1. Convert the generated public key into openssh format, you might also want to give the public key a meaningful name: 
-   `[haarben@eclwsd110 .ssh]$ ssh-keygen -e -f id_rsa.pub > id_rsa_haarben.pub`
-
+1. Optional: Convert the generated public key into openssh format, you might also want to give the public key a meaningful name: 
+   `ssh-keygen -e -f id_rsa.pub > id_rsa_yourName.pub`
 1. Install the converted public key on the remote host as described below, the private key has to remain in the ~/.ssh/ directory of the linux account.
+
+# Generate keys using ssh-keygen on Windows 10
+
+1. Open _Command prompt_ app
+    * At the prompt write `ssh-keygen -t rsa -b 4096 -C your.email@example.com`
+    * On all questions just press enter
+1. The public key is in %UserProfile%\.ssh\id_rsa.pub
+
 
 # Install the Public Key on the remote host
 
 **The private key is not installed on any remote host.**
-
-## OpenVMS host
-
-1. Create the subdirectory `[username.SSH2]` if it does not exist:
-   ```
-   home
-   create/directory [.SSH2]
-   ```
-1. Copy the **public key** file to the server to the user's `[username.SSH2]` directory. Name the file properly: `username-hostname.PUB` replacing dots by undescores (e.g. NOVAKJ-PC12345_OA_PNRAD_NET.PUB)
-
-   Make sure the file is protected properly: `SET FILE/PROTECTION=(S:WRED,O:WRED,G:RE,W:R) NOVAKJ-PC12345_OA_PNRAD_NET.PUB`
-
-1. Create the [username.SSH2]AUTHORIZATION. file. Add entries to the [username.SSH2]AUTHORIZATION. file as necessary. Each entry is a single line that identifies the user's client public key file name. The format of the entry is `KEY username-hostname.PUB`.
-
-   For example, if the user's public key file name is `NOVAKJ-PC12345_OA_PNRAD_NET.PUB`, add the following line to the AUTHORIZATION. file:
-   ```
-   KEY NOVAKJ-PC12345_OA_PNRAD_NET.PUB
-   ```
 
 ## Linux Host
 
@@ -89,6 +79,24 @@ A user public key is a counterpart to user private key. They are generated at th
 1. Adjust the permissions of the authorized_keys file so that the file does not allow group writable permissions.
    ```
    chmod 600 ~/.ssh/authorized_keys
+   ```
+
+## OpenVMS host
+
+1. Create the subdirectory `[username.SSH2]` if it does not exist:
+   ```
+   home
+   create/directory [.SSH2]
+   ```
+1. Copy the **public key** file to the server to the user's `[username.SSH2]` directory. Name the file properly: `username-hostname.PUB` replacing dots by undescores (e.g. NOVAKJ-PC12345_OA_PNRAD_NET.PUB)
+
+   Make sure the file is protected properly: `SET FILE/PROTECTION=(S:WRED,O:WRED,G:RE,W:R) NOVAKJ-PC12345_OA_PNRAD_NET.PUB`
+
+1. Create the [username.SSH2]AUTHORIZATION. file. Add entries to the [username.SSH2]AUTHORIZATION. file as necessary. Each entry is a single line that identifies the user's client public key file name. The format of the entry is `KEY username-hostname.PUB`.
+
+   For example, if the user's public key file name is `NOVAKJ-PC12345_OA_PNRAD_NET.PUB`, add the following line to the AUTHORIZATION. file:
+   ```
+   KEY NOVAKJ-PC12345_OA_PNRAD_NET.PUB
    ```
 
 # Install the private key in PuTTY
