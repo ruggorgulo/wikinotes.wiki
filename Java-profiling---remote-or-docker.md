@@ -10,13 +10,16 @@ see also https://www.baeldung.com/java-profilers
 
 Set parameters for java
    ```
-   -Dcom.sun.management.jmxremote.ssl=false
-   -Dcom.sun.management.jmxremote.authenticate=false
-   -Dcom.sun.management.jmxremote.port=9010
-   -Dcom.sun.management.jmxremote.rmi.port=9011
-   -Djava.rmi.server.hostname=localhost
-   -Dcom.sun.management.jmxremote.local.only=false
+   JAVA_OPTS: >-
+     -Dcom.sun.management.jmxremote.ssl=false
+     -Dcom.sun.management.jmxremote.authenticate=false
+     -Dcom.sun.management.jmxremote.port=9010
+     -Dcom.sun.management.jmxremote.rmi.port=9011
+     -Djava.rmi.server.hostname=localhost
+     -Dcom.sun.management.jmxremote.local.only=false
    ```
+When profiling a *war* in Tomcat, add these parameters to JAVA_OPTS, not to the CATALINA_OPTS.
+
 ### Java app in Docker
 In addition to java parameters also expose the ports
    ```
