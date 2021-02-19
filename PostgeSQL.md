@@ -1,13 +1,25 @@
-### Gui client
+#### Contents
+
+* [Gui clients](#gui_clients)
+* Docker image
+   * [Where to Store Data](#where_to_store_data)
+   * [Restore database](#restore_database)
+* [PostgreSQL documentation and tutorials](postgresql_documentation_and_tutorials)
+* Tips & tricks
+   * [Import CSV file data](#import_csv_file_data)
+   * [Display procedure source code](#display_procedure_source_code)
+* [PostgreSQL portable on Windows 7](#postgresql_portable_on_windows_7)
+
+### Gui clients
 
 ```
 sudo apt-get install pgadmin3
 ```
 
 
-# Postgres docker image
+# Docker image
 
-##### Where to Store Data
+### Where to Store Data
 
 * Let Docker manage the storage of your database data using its own internal volume management.
 * Create a data directory on the host system (outside the container) and mount as [volume](https://docs.docker.com/storage/volumes/)
@@ -16,7 +28,7 @@ sudo apt-get install pgadmin3
    docker run --name some-postgres -v /my/own/datadir:/var/lib/postgresql/data -d postgres:tag
    ```
 
-##### Restore database
+### Restore database
 
 * Prerequisite: the backup file is /my/path/backupfile.sql.gz
 * Modify docker run from previous paragraph:
@@ -39,7 +51,7 @@ sudo apt-get install pgadmin3
 
 # Tips & tricks
 
-### Import CSV file data into a PostgreSQL table
+### Import CSV file data
 Create your table:
 ```
 CREATE TABLE currency (
@@ -64,6 +76,11 @@ You can also specify the columns to read:
 \copy currency (country,cyrrency,iso_code) FROM '/path/to/csv/currency_data.txt' DELIMITER ',' CSV
 ```
 
+### Display procedure source code
+```
+SELECT prosrc FROM pg_proc WHERE proname='your procedure name here';
+```
+The precedure names are always lowercase in the `pg_proc` table.
 
 
 # PostgreSQL portable on Windows 7
