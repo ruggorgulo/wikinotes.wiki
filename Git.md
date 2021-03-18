@@ -153,12 +153,13 @@ Some notes (from comments):
 
 ### Amend older Git commit
 
-https://stackoverflow.com/questions/8824971/how-to-amend-older-git-commit
+* https://stackoverflow.com/questions/8824971/how-to-amend-older-git-commit
+* http://git-scm.com/book/en/Git-Tools-Rewriting-History
 
-Rebase interactive to specific commit.
+Rebase interactive "one before" to specific commit.
 The _`HEAD^^^`_ means "3 commits before head".
-Instead of _`HEAD^^^`_ you could used the hash of a commit.
-Some shells (like zsh) parse `^` as a pattern. You can use `~` instead in that case.
+Instead of _`HEAD^^^`_ you could use the hash of a commit, i.e. `d2b18867^` (note the extra `^`).
+Some shells (like zsh) parse `^` as a pattern, you can use `~` instead in that case.
 ```
 git rebase -i HEAD^^^
 ```
@@ -171,4 +172,8 @@ git add .
 git rebase --continue
 ```
 Note - you don't have to git commit after git add -A, simply git rebase --continue will keep your changes.
-If you want to add an extra delete remove the options from the commit command. If you want to adjust the message, omit just the `--no-edit` option.
+
+Push your changes upstream
+```
+git push -f
+```
