@@ -1,4 +1,4 @@
-### Table of content
+### Table of contents
 
 * Documentation
    * [Documentation Links](#documentation-links)
@@ -9,6 +9,12 @@
    * [SSH keypair authentication](#ssh-keypair-authentication)
    * [Stored password on windows](#stored-password-on-windows)
    * [Fetch from "common" repo, push to "private" repo](#fetch-from-common-repo-push-to-private-repo)
+   * [Remove last commit from remote git repository](#remove-last-commit-from-remote-git-repository)
+   * [List files modified in branch](#list_files_modified_in_branch)
+   * [Diff single commit](#diff_single_commit)
+   * [Git log to list commits only for a specific branch](#git_log_to_list_commits_only_for_a_specific_branch)
+   * [Copy file from one branch to another](#copy_file_from_one_branch_to_another)
+   * [Amend older Git commit](#amend_older_git_commit)
 
 # Documentation
 
@@ -93,6 +99,7 @@ Be careful that this will create an "alternate reality" for people who have alre
 If you want to still have it in your local repository and only remove it from the remote, then you can use:<br/>
 `git push origin +HEAD^:<name of your branch, most likely 'master'>`
 
+
 ### List files modified in branch
 
 ```
@@ -143,3 +150,25 @@ Some notes (from comments):
 * overwrites the file myfile.txt and mydir
 * Wildcards don't work, but relative paths do
 * Multiple paths can be specified
+
+### Amend older Git commit
+
+https://stackoverflow.com/questions/8824971/how-to-amend-older-git-commit
+
+Rebase interactive to specific commit.
+The _`HEAD^^^`_ means "3 commits before head".
+Instead of _`HEAD^^^`_ you could used the hash of a commit.
+Some shells (like zsh) parse `^` as a pattern. You can use `~` instead in that case.
+```
+git rebase -i HEAD^^^
+```
+
+Now mark the ones you want to amend with `edit` or `e` (replace _pick_). Now save and exit.
+
+Now make your changes, then
+```
+git add .
+git rebase --continue
+```
+Note - you don't have to git commit after git add -A, simply git rebase --continue will keep your changes.
+If you want to add an extra delete remove the options from the commit command. If you want to adjust the message, omit just the `--no-edit` option.
