@@ -10,11 +10,11 @@
    * [Stored password on windows](#stored-password-on-windows)
    * [Fetch from "common" repo, push to "private" repo](#fetch-from-common-repo-push-to-private-repo)
    * [Remove last commit from remote git repository](#remove-last-commit-from-remote-git-repository)
-   * [List files modified in branch](#list_files_modified_in_branch)
-   * [Diff single commit](#diff_single_commit)
-   * [Git log to list commits only for a specific branch](#git_log_to_list_commits_only_for_a_specific_branch)
-   * [Copy file from one branch to another](#copy_file_from_one_branch_to_another)
-   * [Amend older Git commit](#amend_older_git_commit)
+   * [List files modified in branch](#list-files-modified-in-branch)
+   * [Diff single commit](#diff-single-commit)
+   * [Git log to list commits only for a specific branch](#git-log-to-list-commits-only-for-a-specific-branch)
+   * [Copy file from one branch to another](#copy-file-from-one-branch-to-another)
+   * [Amend older Git commit](#amend-older-git-commit)
 
 # Documentation
 
