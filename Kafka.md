@@ -10,3 +10,38 @@ docker exec -t container_name \
 ```
    * `--max-messages 10` to print max 10 messages. If not set, consumption is continual.
    * `--timeout-ms 1000` exit if no message is available for consumption for the 1 sec
+
+# Fixing errors
+
+### LEADER_NOT_AVAILABLE
+Link: https://www.hadoopinrealworld.com/how-to-fix-the-leader_not_available-error-in-kafka/
+
+#### Symptom
+log message _Error while fetching metadata with correlation id 1 : {topic_name=LEADER_NOT_AVAILABLE}_
+
+#### Solution:
+When you start Kafka brokers, the brokers can listen to multiple listeners. Listeners are nothing but hostname or IP, port and protocol combination. 
+
+The below properties go in server.properties  file on each Kafka broker. Note that `advertised.listeners` is the important property that will help you solve the issue.
+
+* `listeners`  – comma separated hostnames with ports on which Kafka brokers listen to 
+* `advertised.listeners`  – comma separated hostnames with ports which will be passed back to the clients. Make sure to include only the hostnames which will be resolved at the client (producer or consumer) side for eg. public DNS.
+* `listener.security.protocol.map`  – includes the supported protocols for each listener
+* `inter.broker.listener.name`  – listeners to be used for internal traffic between brokers. These hostnames included here don’t need to be resolved at the client side but need to be resolved at all the brokers in the cluster.
+
+The "server.properties" file:
+```
+listeners: LISTENER_PUBLIC://kafka0:29092,LISTENER_INTERNAL://localhost:9092
+advertised.listeners: LISTENER_PUBLIC://kafka0:29092,LISTENER_INTERNAL://localhost:9092
+listener.security.protocol.map: LISTENER_PUBLIC:PLAINTEXT,LISTENER_INTERNAL:PLAINTEXT
+inter.broker.listener.name: LISTENER_PUBLIC
+```
+
+##### Docker setup
+Use the below properties (env variables?) if you are running your Kafka in Docker
+```
+KAFKA_LISTENERS: LISTENER_PUBLIC://kafka0:29092,LISTENER_INTERNAL://localhost:9092
+KAFKA_ADVERTISED_LISTENERS: LISTENER_PUBLIC://kafka0:29092,LISTENER_INTERNAL://localhost:9092
+KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: LISTENER_PUBLIC:PLAINTEXT,LISTENER_INTERNAL:PLAINTEXT
+KAFKA_INTER_BROKER_LISTENER_NAME: LISTENER_PUBLIC
+```
