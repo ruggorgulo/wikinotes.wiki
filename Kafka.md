@@ -1,3 +1,19 @@
+# List topics
+```
+kafka-topics --list --zookeeper localhost:2181
+```
+
+# List groups
+```
+kafka-consumer-groups --bootstrap-server localhost:9092 --all-groups --describe
+```
+
+# List group details:
+
+```
+kafka-consumer-groups --bootstrap-server localhost:9092 --describe --group group-name
+```
+
 # Print content of topic
 
 kafka running inside docker container
@@ -10,6 +26,7 @@ docker exec -t container_name \
 ```
    * `--max-messages 10` to print max 10 messages. If not set or if there is fewer messages, consumption is continual.
    * `--timeout-ms 1000` exit if no message is available for consumption for the 1 sec
+
 
 # Fixing errors
 
