@@ -62,3 +62,8 @@ KAFKA_ADVERTISED_LISTENERS: LISTENER_PUBLIC://kafka0:29092,LISTENER_INTERNAL://l
 KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: LISTENER_PUBLIC:PLAINTEXT,LISTENER_INTERNAL:PLAINTEXT
 KAFKA_INTER_BROKER_LISTENER_NAME: LISTENER_PUBLIC
 ```
+
+Note that inside https://www.testcontainers.org , when the built-in java KafakContainer is used, the value is already set inside file `/testcontainers_start.sh`:
+```
+export KAFKA_ADVERTISED_LISTENERS='PLAINTEXT://localhost:49575,BROKER://192.168.112.3:9092'
+```
