@@ -1,20 +1,28 @@
-# List topics
+## ToC
+
+* [Command line tools](#command-line-tools)
+* [Fixing errors](#fixing-errors)
+* [Links](#links)
+
+# Command line tools
+
+#### List topics
 ```
 kafka-topics --list --zookeeper localhost:2181
 ```
 
-# List groups
+##### List groups
 ```
 kafka-consumer-groups --bootstrap-server localhost:9092 --all-groups --describe
 ```
 
-# List group details:
+##### List group details:
 
 ```
 kafka-consumer-groups --bootstrap-server localhost:9092 --describe --group group-name
 ```
 
-# Print content of topic
+##### Print content of topic
 
 kafka running inside docker container
 ```
@@ -67,3 +75,10 @@ Note that inside https://www.testcontainers.org , when the built-in java KafakCo
 ```
 export KAFKA_ADVERTISED_LISTENERS='PLAINTEXT://localhost:49575,BROKER://192.168.112.3:9092'
 ```
+
+# Links
+
+* Consumer Configurations https://docs.confluent.io/platform/current/installation/configuration/consumer-configs.html
+* Java Kafka Client https://kafka.apache.org/28/javadoc/org/apache/kafka/clients/consumer/package-summary.html
+* Purging Kafka Topic https://www.baeldung.com/kafka-purge-topic
+* Python kafka.TopicPartition() Examples https://www.programcreek.com/python/example/98439/kafka.TopicPartition
