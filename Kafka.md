@@ -4,12 +4,65 @@
 * [Fixing errors](#fixing-errors)
 * [Links](#links)
 
+# Kafka in docker
+
+### Run kafka in container
+The kafka image by confluent contains zookeeper, so there is no need to start it separately.
+Look for latest version here https://hub.docker.com/r/confluentinc/cp-kafka
+
+
+### Docker compose example - single node
+```
+version: '2.3'
+services:
+  kafka1:
+    image: confluentinc/cp-kafka:latest
+    hostname: kafka1
+    container_name: kafka1
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_ADVERTISED_LISTENERS: LISTENER_DOCKER_INTERNAL://kafka1:19092,LISTENER_DOCKER_EXTERNAL://127.0.0.1:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: LISTENER_DOCKER_INTERNAL:PLAINTEXT,LISTENER_DOCKER_EXTERNAL:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: LISTENER_DOCKER_INTERNAL
+      KAFKA_ZOOKEEPER_CONNECT: "zookeeper1:2181"
+      KAFKA_BROKER_ID: 1
+      KAFKA_LOG4J_LOGGERS: "kafka.controller=INFO,kafka.producer.async.DefaultEventHandler=INFO,state.change.logger=INFO"
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+```
+
+### Execute kafka command-line tools in container
+The kafka container has all command-line tools built-in.
+
+* Either open a shell in the container and then run all kafka commands as is
+   ```
+   docker exec -it kafka1 /bin/bash
+   ```
+* Or prepend each kafka command by
+   ```
+   docker exec -t kafka1
+   ```
+
 # Command line tools
+
+## Topics
 
 #### List topics
 ```
 kafka-topics --list --zookeeper localhost:2181
 ```
+
+#### Create compacted topic
+```
+kafka-topics --create --zookeeper zookeeper:2181 --topic topic_name \
+ --replication-factor 1 --partitions 1 \
+ --config "cleanup.policy=compact" \
+ --config "delete.retention.ms=100"  --config "segment.ms=100" --config "min.cleanable.dirty.ratio=0.01"
+```
+
+## Consumer groups
 
 ##### List groups
 ```
@@ -22,6 +75,15 @@ kafka-consumer-groups --bootstrap-server localhost:9092 --all-groups --describe
 kafka-consumer-groups --bootstrap-server localhost:9092 --describe --group group-name
 ```
 
+## Records
+
+##### Produce records
+```
+kafka-console-producer --broker-list localhost:9092 \
+ --property parse.key=true --property key.separator=: \
+ --topic topic_name
+``` 
+
 ##### Print content of topic
 
 kafka running inside docker container
@@ -30,7 +92,7 @@ docker exec -t container_name \
   kafka-console-consumer --bootstrap-server localhost:9092 \
   --skip-message-on-error \
   --property print.key=true --property key.separator=" <<<<>>>> " \
-  --from-beginning --topic my-topic-name
+  --from-beginning --topic topic_name
 ```
    * `--max-messages 10` to print max 10 messages. If not set or if there is fewer messages, consumption is continual.
    * `--timeout-ms 1000` exit if no message is available for consumption for the 1 sec
