@@ -1,8 +1,102 @@
 ## ToC
 
 * [Command line tools](#command-line-tools)
+* [Kafka in docker](#kafka-in-docker)
 * [Fixing errors](#fixing-errors)
 * [Links](#links)
+
+See also
+* https://kafka-tutorials.confluent.io/
+* https://www.confluent.io/blog/category/apache-kafka/
+
+
+# Command line tools
+
+## Topics
+
+#### List topics
+```
+kafka-topics --list --zookeeper localhost:2181
+```
+
+#### Create compacted topic
+```
+kafka-topics --create --zookeeper zookeeper:2181 --topic topic_name \
+ --replication-factor 1 --partitions 1 \
+ --config "cleanup.policy=compact" \
+ --config "delete.retention.ms=100"  --config "segment.ms=100" --config "min.cleanable.dirty.ratio=0.01"
+```
+
+## Consumer groups
+
+##### List groups
+```
+kafka-consumer-groups --bootstrap-server localhost:9092 --all-groups --describe
+```
+
+##### List group details:
+
+```
+kafka-consumer-groups --bootstrap-server localhost:9092 --describe --group group-name
+```
+
+## Records (topic content)
+
+#### Produce records
+```
+kafka-console-producer --broker-list localhost:9092 \
+ --property parse.key=true --property key.separator=: \
+ --topic topic_name
+``` 
+
+#### Print content of topic
+
+kafka running inside docker container
+```
+kafka-console-consumer --bootstrap-server localhost:9092 \
+  --skip-message-on-error \
+  --property print.key=true --property key.separator=" <<<<>>>> " \
+  --from-beginning --topic topic_name
+```
+   * `--max-messages 10` to print max 10 messages. If not set or if there is fewer messages, consumption is continual.
+   * `--timeout-ms 1000` exit if no message is available for consumption for the 1 sec
+
+#### Count messages in a Kafka topic
+
+##### Using ConsumerGroupCommand
+The “LAG” column in the output indicates the COUNT of messages in the specific partition within a Topic.
+```
+kafka-run-class kafka.admin.ConsumerGroupCommand \
+  --bootstrap-server localhost:9092 \
+  --describe \
+  --group <GROUP_NAME>
+```
+
+##### Using GetOffsetShell
+```
+kafka-run-class kafka.tools.GetOffsetShell \
+  --broker-list <HOST1:PORT,HOST2:PORT> \
+  --topic <TOPIC_NAME>
+```
+
+##### Using Kafkacat
+Consume the entire Kafka topic using kafkacat, and count how many messages are read.
+The _kafkacat_ command is in the docker images _edenhill/kafkacat_ or _solsson/kafkacat:alpine_ (debian based version exists too).
+```
+kafkacat -b localhost:9092 -C -t pageviews -e -q | wc -l
+```
+
+##### Using kafka-console-consumer
+```
+kafka-console-consumer.sh \
+  --from-beginning \
+  --bootstrap-server localhost:9092 \
+  --property print.key=true \
+  --property print.value=false \
+  --property print.partition \
+  --topic <TOPIC_NAME> | tail -n 10|grep "Msg Count="
+```
+
 
 # Kafka in docker
 
@@ -44,58 +138,6 @@ The kafka container has all command-line tools built-in.
    ```
    docker exec -t kafka1
    ```
-
-# Command line tools
-
-## Topics
-
-#### List topics
-```
-kafka-topics --list --zookeeper localhost:2181
-```
-
-#### Create compacted topic
-```
-kafka-topics --create --zookeeper zookeeper:2181 --topic topic_name \
- --replication-factor 1 --partitions 1 \
- --config "cleanup.policy=compact" \
- --config "delete.retention.ms=100"  --config "segment.ms=100" --config "min.cleanable.dirty.ratio=0.01"
-```
-
-## Consumer groups
-
-##### List groups
-```
-kafka-consumer-groups --bootstrap-server localhost:9092 --all-groups --describe
-```
-
-##### List group details:
-
-```
-kafka-consumer-groups --bootstrap-server localhost:9092 --describe --group group-name
-```
-
-## Records
-
-##### Produce records
-```
-kafka-console-producer --broker-list localhost:9092 \
- --property parse.key=true --property key.separator=: \
- --topic topic_name
-``` 
-
-##### Print content of topic
-
-kafka running inside docker container
-```
-docker exec -t container_name \
-  kafka-console-consumer --bootstrap-server localhost:9092 \
-  --skip-message-on-error \
-  --property print.key=true --property key.separator=" <<<<>>>> " \
-  --from-beginning --topic topic_name
-```
-   * `--max-messages 10` to print max 10 messages. If not set or if there is fewer messages, consumption is continual.
-   * `--timeout-ms 1000` exit if no message is available for consumption for the 1 sec
 
 
 # Fixing errors
@@ -144,3 +186,5 @@ export KAFKA_ADVERTISED_LISTENERS='PLAINTEXT://localhost:49575,BROKER://192.168.
 * Java Kafka Client https://kafka.apache.org/28/javadoc/org/apache/kafka/clients/consumer/package-summary.html
 * Purging Kafka Topic https://www.baeldung.com/kafka-purge-topic
 * Python kafka.TopicPartition() Examples https://www.programcreek.com/python/example/98439/kafka.TopicPartition
+* Transactions in Apache Kafka https://www.confluent.io/blog/transactions-apache-kafka/
+* Exactly-Once Semantics Are Possible: Here’s How Kafka Does It https://www.confluent.io/blog/exactly-once-semantics-are-possible-heres-how-apache-kafka-does-it/
